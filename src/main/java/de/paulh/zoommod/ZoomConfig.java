@@ -17,6 +17,7 @@ public final class ZoomConfig {
     public static final ForgeConfigSpec.BooleanValue TOGGLE_MODE;
     public static final ForgeConfigSpec.BooleanValue PAUSE_WHEN_AIMING;
     public static final ForgeConfigSpec.DoubleValue SENSITIVITY_STRENGTH;
+    public static final ForgeConfigSpec.BooleanValue STABILIZE_VIEW;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -47,6 +48,8 @@ public final class ZoomConfig {
                 .define("toggleMode", false);
         PAUSE_WHEN_AIMING = b.comment("Zoom pausieren, solange mit einer TaCZ-Waffe gezielt wird (Fernrohr pausiert immer).")
                 .define("pauseWhenAiming", true);
+        STABILIZE_VIEW = b.comment("Lauf-Wackeln und Schadens-Neigung beim Zoomen passend zur Zoom-Stufe abschwaechen.")
+                .define("stabilizeView", true);
 
         b.pop();
         SPEC = b.build();

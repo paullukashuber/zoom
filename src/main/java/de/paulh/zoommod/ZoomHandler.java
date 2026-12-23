@@ -62,7 +62,8 @@ public final class ZoomHandler {
         }
     }
 
-    private static void resetZoomLevel() {
+    /** Zoom-Stufe auf den Standardwert setzen (auch nach Aenderungen im Einstellungsmenue). */
+    static void resetZoomLevel() {
         targetZoom = clampZoom(ZoomConfig.DEFAULT_ZOOM.get());
         smoothLogZoom = Math.log(targetZoom);
     }
@@ -149,6 +150,13 @@ public final class ZoomHandler {
     /** FOV (Grad), bei dem das Bild genau um {@code factor} vergroessert ist (Tangens statt Winkel teilen). */
     static double magnifyFov(double fov, double factor) {
         return Math.toDegrees(2.0 * Math.atan(Math.tan(Math.toRadians(fov) / 2.0) / factor));
+    }
+
+    /** Faktor fuer Lauf-Wackeln und Schadens-Neigung der Welt, damit sie gezoomt nicht staerker wirken als ohne Zoom. */
+    public static float getShakeMultiplier() {
+        double factor = getCurrentZoomFactor();
+        if (factor <= 1.0 || !ZoomConfig.STABILIZE_VIEW.get()) return 1.0f;
+        return (float) (1.0 / factor);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

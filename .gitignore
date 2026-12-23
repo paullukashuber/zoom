@@ -4,3 +4,11 @@ run/
 out/
 .idea/
 *.iml
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore

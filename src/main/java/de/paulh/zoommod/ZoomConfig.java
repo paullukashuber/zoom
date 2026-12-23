@@ -23,32 +23,32 @@ public final class ZoomConfig {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.push("zoom");
 
-        DEFAULT_ZOOM = b.comment("Zoom-Stufe beim Druecken der Zoom-Taste (Vergroesserungsfaktor).")
+        DEFAULT_ZOOM = b.comment("Zoom level when the zoom key is pressed (magnification factor).")
                 .defineInRange("defaultZoom", 4.0, 1.0, 100.0);
-        MIN_ZOOM = b.comment("Kleinste per Mausrad einstellbare Zoom-Stufe.")
+        MIN_ZOOM = b.comment("Lowest zoom level reachable with the mouse wheel.")
                 .defineInRange("minZoom", 1.5, 1.0, 100.0);
-        MAX_ZOOM = b.comment("Groesste per Mausrad einstellbare Zoom-Stufe.")
+        MAX_ZOOM = b.comment("Highest zoom level reachable with the mouse wheel.")
                 .defineInRange("maxZoom", 50.0, 1.0, 200.0);
-        SCROLL_STEP = b.comment("Faktor pro Mausrad-Raste (1.25 = 25% mehr/weniger Zoom pro Raste).")
+        SCROLL_STEP = b.comment("Factor per mouse wheel notch (1.25 = 25% more or less zoom per notch).")
                 .defineInRange("scrollStep", 1.25, 1.01, 3.0);
-        FADE_DURATION = b.comment("Dauer des Ein-/Ausblend-Effekts in Sekunden (0 = sofort).")
+        FADE_DURATION = b.comment("Duration of the fade in and out in seconds (0 = instant).")
                 .defineInRange("fadeDuration", 0.25, 0.0, 3.0);
-        SCROLL_SMOOTHNESS = b.comment("Wie schnell der Mausrad-Zoom nachzieht. Kleiner = weicher, groesser = direkter.")
+        SCROLL_SMOOTHNESS = b.comment("How quickly the zoom follows the mouse wheel. Lower = softer, higher = more direct.")
                 .defineInRange("scrollSmoothness", 12.0, 1.0, 100.0);
-        RESET_ON_RELEASE = b.comment("Zoom-Stufe nach dem Loslassen wieder auf defaultZoom zuruecksetzen.")
+        RESET_ON_RELEASE = b.comment("Reset the zoom level to defaultZoom after releasing the key.")
                 .define("resetOnRelease", true);
-        CINEMATIC_CAMERA = b.comment("Waehrend des Zooms die Kamera glaetten (Cinematic Camera), fuer ruhigeres Zielen.")
+        CINEMATIC_CAMERA = b.comment("Smooth the camera while zoomed (cinematic camera) for steadier aiming.")
                 .define("cinematicCamera", false);
-        REDUCE_SENSITIVITY = b.comment("Mausempfindlichkeit beim Zoomen passend zur Zoom-Stufe absenken.")
+        REDUCE_SENSITIVITY = b.comment("Lower the mouse sensitivity to match the zoom level.")
                 .define("reduceSensitivity", true);
-        SENSITIVITY_STRENGTH = b.comment("Staerke der Absenkung. 1.0 = proportional zum Zoom (bei 4x Zoom 1/4 Empfindlichkeit), 0.5 = schwaecher, 0 = aus.")
+        SENSITIVITY_STRENGTH = b.comment("Strength of the slowdown. 1.0 = proportional to the zoom (1/4 sensitivity at 4x), 0.5 = weaker, 0 = off.")
                 .defineInRange("sensitivityStrength", 1.0, 0.0, 2.0);
 
-        TOGGLE_MODE = b.comment("true = Zoom-Taste einmal druecken zum Ein-/Ausschalten, false = Taste gedrueckt halten.")
+        TOGGLE_MODE = b.comment("true = press the zoom key once to turn zoom on or off, false = hold the key.")
                 .define("toggleMode", false);
-        PAUSE_WHEN_AIMING = b.comment("Zoom pausieren, solange mit einer TaCZ-Waffe gezielt wird (Fernrohr pausiert immer).")
+        PAUSE_WHEN_AIMING = b.comment("Pause the zoom while aiming a TaCZ gun (the spyglass always pauses it).")
                 .define("pauseWhenAiming", true);
-        STABILIZE_VIEW = b.comment("Lauf-Wackeln und Schadens-Neigung beim Zoomen passend zur Zoom-Stufe abschwaechen.")
+        STABILIZE_VIEW = b.comment("Reduce view bobbing and damage tilt to match the zoom level.")
                 .define("stabilizeView", true);
 
         b.pop();

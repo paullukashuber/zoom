@@ -146,13 +146,18 @@ public final class ZoomHandler {
         return Math.pow(factor, -ZoomConfig.SENSITIVITY_STRENGTH.get());
     }
 
+    /** FOV (Grad), bei dem das Bild genau um {@code factor} vergroessert ist (Tangens statt Winkel teilen). */
+    static double magnifyFov(double fov, double factor) {
+        return Math.toDegrees(2.0 * Math.atan(Math.tan(Math.toRadians(fov) / 2.0) / factor));
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onComputeFov(ViewportEvent.ComputeFov event) {
         // Nur das Welt-FOV veraendern, nicht das der Hand.
         if (!event.usedConfiguredFov()) return;
         double factor = getCurrentZoomFactor();
         if (factor > 1.0) {
-            event.setFOV(event.getFOV() / factor);
+            event.setFOV(magnifyFov(event.getFOV(), factor));
         }
     }
 

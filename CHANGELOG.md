@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - The zoom level now shows above the hotbar when you change it. Turn this off with `showZoomLevel`.
 - Your hand and held item are now hidden while zoomed. Turn this off with `hideHand`.

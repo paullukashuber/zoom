@@ -63,6 +63,7 @@ public final class ZoomConfigScreen extends Screen {
         toggle(ZoomConfig.TOGGLE_MODE);
         toggle(ZoomConfig.RESET_ON_RELEASE);
         toggle(ZoomConfig.PAUSE_WHEN_AIMING);
+        toggle(ZoomConfig.SCROLL_ZOOM);
     }
 
     private static String number(double v) {

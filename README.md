@@ -11,7 +11,7 @@ A small client-side zoom mod for Minecraft 1.20.1 on Forge. Hold a key to zoom i
 - **Smooth:** zooming fades in and out, and the mouse wheel zoom glides between levels.
 - **True magnification:** 4x makes things exactly four times as large, whatever your FOV.
 - **Steady aim:** mouse speed, view bobbing and damage tilt shrink to match the zoom.
-- **Clear view:** your hand is hidden while zoomed, and the zoom level shows briefly when you scroll.
+- **Clear view:** your hand is hidden while zoomed, and the zoom level shows briefly when you change it.
 - **Hold or toggle:** hold the key, or press it once to switch zoom on and off.
 - **Works with other scopes:** zoom pauses while you use the spyglass or aim a [TaCZ](https://github.com/MCModderAnchor/TACZ) gun. TaCZ is optional.
 
@@ -33,8 +33,9 @@ Only the client needs the mod. You can use it on servers that don't have it.
 | --- | --- |
 | Zoom | Hold `G` |
 | Change the zoom level | Mouse wheel while zoomed |
+| Zoom in / out by one step | Not set; works while zoomed, hold to repeat |
 
-Change the key under Options → Controls → Key Binds → Zoomed.
+Change the keys under Options → Controls → Key Binds → Zoomed.
 
 ## Settings
 
@@ -47,19 +48,20 @@ The same settings are in `config/zoommod-client.toml`:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `defaultZoom` | `4.0` | Zoom level when you press the key |
-| `minZoom` | `1.5` | Lowest level on the mouse wheel |
-| `maxZoom` | `50.0` | Highest level on the mouse wheel |
-| `scrollStep` | `1.25` | Zoom change per wheel notch |
+| `minZoom` | `1.5` | Lowest level with the mouse wheel or keys |
+| `maxZoom` | `50.0` | Highest level with the mouse wheel or keys |
+| `scrollStep` | `1.25` | Zoom change per wheel notch or key press |
 | `fadeDuration` | `0.25` | Fade time in seconds, `0` for instant |
-| `scrollSmoothness` | `12.0` | How quickly zoom follows the wheel; lower is softer |
+| `scrollSmoothness` | `12.0` | How quickly zoom follows the wheel or keys; lower is softer |
 | `resetOnRelease` | `true` | Return to the default level after zooming |
 | `cinematicCamera` | `false` | Smooth camera movement while zoomed |
 | `sensitivityStrength` | `1.0` | Mouse slowdown while zoomed; `1.0` matches the zoom, `0` turns it off |
 | `toggleMode` | `false` | Press to switch zoom on and off |
 | `pauseWhenAiming` | `true` | Pause zoom while aiming a TaCZ gun |
 | `stabilizeView` | `true` | Reduce bobbing and damage tilt while zoomed |
-| `showZoomLevel` | `true` | Show the zoom level above the hotbar when you scroll |
+| `showZoomLevel` | `true` | Show the zoom level above the hotbar when you change it |
 | `hideHand` | `true` | Hide your hand and the held item while zoomed |
+| `scrollZoom` | `true` | Change the zoom with the mouse wheel; `false` lets the wheel switch hotbar slots |
 
 ## Build
 

@@ -17,7 +17,7 @@ import java.util.Locale;
 @Mod.EventBusSubscriber(modid = ZoomMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ZoomHandler {
 
-    /** Target zoom level (changed with the mouse wheel). */
+    /** Target zoom level (changed with the mouse wheel or the zoom in/out keys). */
     private static double targetZoom = Double.NaN;
     /** Smoothed zoom level that follows the target (in log space, so it feels even). */
     private static double smoothLogZoom = Double.NaN;
@@ -41,10 +41,16 @@ public final class ZoomHandler {
         return wanted && !ScopeCompat.isUsingOtherScope();
     }
 
-    /** Handles key presses for toggle mode. */
+    /** Handles key presses for toggle mode and the zoom in/out keys. */
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        // Holding a key repeats its clicks. Outside of zoom they are discarded.
+        int steps = 0;
+        while (ZoomKeys.ZOOM_IN.consumeClick()) steps++;
+        while (ZoomKeys.ZOOM_OUT.consumeClick()) steps--;
+        if (steps != 0 && isZoomActive()) changeZoom(steps);
+
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             toggledOn = false;
@@ -68,7 +74,7 @@ public final class ZoomHandler {
 
     /** Sets the zoom level to the default (also after changes on the settings screen). */
     static void resetZoomLevel() {
-        targetZoom = ZoomConfig.DEFAULT_ZOOM.get(); // minZoom and maxZoom only limit the mouse wheel
+        targetZoom = ZoomConfig.DEFAULT_ZOOM.get(); // minZoom and maxZoom only limit the wheel and keys
         smoothLogZoom = Math.log(targetZoom);
     }
 
@@ -179,18 +185,23 @@ public final class ZoomHandler {
         if (ZoomConfig.HIDE_HAND.get() && getCurrentZoomFactor() > 1.0) event.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
-        if (!isZoomActive()) return;
+    /** Changes the zoom level by a number of steps (negative = zoom out). */
+    private static void changeZoom(double steps) {
         ensureInitialized();
-        double delta = event.getScrollDelta();
-        if (delta == 0.0) return;
-        targetZoom = clampZoom(targetZoom * Math.pow(ZoomConfig.SCROLL_STEP.get(), delta));
+        targetZoom = clampZoom(targetZoom * Math.pow(ZoomConfig.SCROLL_STEP.get(), steps));
         if (ZoomConfig.SHOW_ZOOM_LEVEL.get()) {
             // shortcut: replaces a server's action bar text, draw an own overlay if that gets in the way.
             Minecraft.getInstance().gui.setOverlayMessage(
                     Component.literal(String.format(Locale.ROOT, "%.1fx", targetZoom)), false);
         }
+    }
+
+    @SubscribeEvent
+    public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
+        if (!ZoomConfig.SCROLL_ZOOM.get() || !isZoomActive()) return;
+        double delta = event.getScrollDelta();
+        if (delta == 0.0) return;
+        changeZoom(delta);
         // Keep the hotbar from switching while zoomed.
         event.setCanceled(true);
     }

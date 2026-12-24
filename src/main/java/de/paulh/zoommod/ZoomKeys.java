@@ -18,10 +18,18 @@ public final class ZoomKeys {
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_G,
             "key.categories.zoommod");
+    public static final KeyMapping ZOOM_IN = unbound("key.zoommod.zoomIn");
+    public static final KeyMapping ZOOM_OUT = unbound("key.zoommod.zoomOut");
+
+    private static KeyMapping unbound(String name) {
+        return new KeyMapping(name, KeyConflictContext.IN_GAME, InputConstants.UNKNOWN, "key.categories.zoommod");
+    }
 
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(ZOOM);
+        event.register(ZOOM_IN);
+        event.register(ZOOM_OUT);
     }
 
     private ZoomKeys() {}

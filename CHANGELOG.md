@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- The zoom level now shows above the hotbar when you change it with the mouse wheel. Turn this off with `showZoomLevel`.
+- The zoom level now shows above the hotbar when you change it. Turn this off with `showZoomLevel`.
 - Your hand and held item are now hidden while zoomed. Turn this off with `hideHand`.
+- Added keys to zoom in and out without a mouse wheel. They work while zoomed and are not set by default.
+- Mouse wheel zoom can be turned off with `scrollZoom`, so the wheel switches hotbar slots while zoomed.
 
 ## 1.1.1
 

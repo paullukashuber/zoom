@@ -143,7 +143,7 @@ public final class ZoomHandler {
     /** Factor for mouse movement (1 = unchanged); follows the zoom including fade and mouse wheel smoothing. */
     public static double getSensitivityMultiplier() {
         double factor = getCurrentZoomFactor();
-        if (factor <= 1.0 || !ZoomConfig.REDUCE_SENSITIVITY.get()) return 1.0;
+        if (factor <= 1.0) return 1.0;
         return Math.pow(factor, -ZoomConfig.SENSITIVITY_STRENGTH.get());
     }
 

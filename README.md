@@ -53,8 +53,7 @@ The same settings are in `config/zoommod-client.toml`:
 | `scrollSmoothness` | `12.0` | How quickly zoom follows the wheel; lower is softer |
 | `resetOnRelease` | `true` | Return to the default level after zooming |
 | `cinematicCamera` | `false` | Smooth camera movement while zoomed |
-| `reduceSensitivity` | `true` | Slow the mouse while zoomed |
-| `sensitivityStrength` | `1.0` | Strength of the slowdown; `1.0` matches the zoom |
+| `sensitivityStrength` | `1.0` | Mouse slowdown while zoomed; `1.0` matches the zoom, `0` turns it off |
 | `toggleMode` | `false` | Press to switch zoom on and off |
 | `pauseWhenAiming` | `true` | Pause zoom while aiming a TaCZ gun |
 | `stabilizeView` | `true` | Reduce bobbing and damage tilt while zoomed |

@@ -13,15 +13,15 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Schwaecht Lauf-Wackeln und Schadens-Neigung der Welt beim Zoomen ab.
- * Nur Komfort, daher require = 0: passt eine andere Mod dieselben Stellen an, startet das Spiel trotzdem.
+ * Reduces the world's view bobbing and damage tilt while zoomed.
+ * This is only for comfort, hence require = 0: if another mod changes the same places, the game still starts.
  */
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
-    /** Die Hand wird nicht gezoomt und soll deshalb normal wackeln. */
+    /** The hand isn't zoomed, so it should bob as usual. */
     @Unique private boolean zoommod$renderingHand;
 
-    // Zusaetzlich hier zuruecksetzen, falls eine andere Mod renderItemInHand vorzeitig abbricht.
+    // Also reset it here, in case another mod cancels renderItemInHand early.
     @Inject(method = "renderLevel", at = @At("HEAD"), require = 0)
     private void zoommod$beginWorld(float partialTick, long finishTime, PoseStack pose, CallbackInfo ci) {
         zoommod$renderingHand = false;
@@ -37,13 +37,13 @@ public abstract class GameRendererMixin {
         zoommod$renderingHand = false;
     }
 
-    /** Staerke des Lauf-Wackelns; alle Verschiebungen und Drehungen in bobView haengen linear davon ab. */
+    /** Strength of the view bobbing; every shift and rotation in bobView scales linearly with it. */
     @ModifyVariable(method = "bobView", at = @At("STORE"), index = 6, require = 0)
     private float zoommod$scaleBob(float bob) {
         return zoommod$renderingHand ? bob : bob * ZoomHandler.getShakeMultiplier();
     }
 
-    /** Nur die eigentliche Neigung (3. Drehung); die Drehungen davor und danach geben bloss die Richtung vor. */
+    /** Only the damage tilt (3rd rotation in the code); the 1st is the death roll, the 2nd and 4th just set the direction. */
     @ModifyArg(method = "bobHurt", at = @At(value = "INVOKE",
             target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal = 2), require = 0)
     private float zoommod$scaleHurtTilt(float degrees) {

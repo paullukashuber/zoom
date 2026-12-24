@@ -13,11 +13,11 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = ZoomMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ZoomHandler {
 
-    /** Zielwert der Zoom-Stufe (wird per Mausrad veraendert). */
+    /** Target zoom level (changed with the mouse wheel). */
     private static double targetZoom = Double.NaN;
-    /** Weich nachgezogene Zoom-Stufe (log-Raum fuer gleichmaessiges Gefuehl). */
+    /** Smoothed zoom level that follows the target (in log space, so it feels even). */
     private static double smoothLogZoom = Double.NaN;
-    /** Fortschritt des Ein-/Ausblendens, 0 = kein Zoom, 1 = voll gezoomt. */
+    /** Progress of the fade in or out, 0 = no zoom, 1 = fully zoomed. */
     private static double fadeProgress = 0.0;
     private static long lastFrameNanos = -1L;
 
@@ -26,10 +26,10 @@ public final class ZoomHandler {
 
     private ZoomHandler() {}
 
-    /** Im Umschalt-Modus: ob der Zoom gerade eingeschaltet ist. */
+    /** In toggle mode: whether zoom is currently switched on. */
     private static boolean toggledOn = false;
 
-    /** Ob der Zoom gerade aktiv sein soll (Taste gehalten bzw. eingeschaltet, kein Menue offen, kein anderes Zielfernrohr). */
+    /** Whether zoom should be active right now (key held or toggled on, no screen open, no other scope in use). */
     private static boolean isZoomActive() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return false;
@@ -37,14 +37,14 @@ public final class ZoomHandler {
         return wanted && !ScopeCompat.isUsingOtherScope();
     }
 
-    /** Tastendruecke fuer den Umschalt-Modus auswerten. */
+    /** Handles key presses for toggle mode. */
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             toggledOn = false;
-            while (ZoomKeys.ZOOM.consumeClick()) { /* verwerfen */ }
+            while (ZoomKeys.ZOOM.consumeClick()) { /* discard */ }
             return;
         }
         boolean toggleMode = ZoomConfig.TOGGLE_MODE.get();
@@ -52,7 +52,7 @@ public final class ZoomHandler {
             if (toggleMode) toggledOn = !toggledOn;
         }
         if (!toggleMode) toggledOn = false;
-        // Wer ein anderes Zielfernrohr benutzt, beendet den Umschalt-Zoom.
+        // Using another scope ends the toggled zoom.
         if (toggledOn && ScopeCompat.isUsingOtherScope()) toggledOn = false;
     }
 
@@ -62,9 +62,9 @@ public final class ZoomHandler {
         }
     }
 
-    /** Zoom-Stufe auf den Standardwert setzen (auch nach Aenderungen im Einstellungsmenue). */
+    /** Sets the zoom level to the default (also after changes on the settings screen). */
     static void resetZoomLevel() {
-        targetZoom = clampZoom(ZoomConfig.DEFAULT_ZOOM.get());
+        targetZoom = ZoomConfig.DEFAULT_ZOOM.get(); // minZoom and maxZoom only limit the mouse wheel
         smoothLogZoom = Math.log(targetZoom);
     }
 
@@ -74,7 +74,7 @@ public final class ZoomHandler {
         return Mth.clamp(zoom, min, max);
     }
 
-    /** Einmal pro Frame: Fade-Fortschritt und Mausrad-Glaettung bildratenunabhaengig fortschreiben. */
+    /** Once per frame: advances the fade and the mouse wheel smoothing, independent of the frame rate. */
     @SubscribeEvent
     public static void onRenderTick(TickEvent.RenderTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
@@ -87,12 +87,12 @@ public final class ZoomHandler {
 
         boolean held = isZoomActive();
 
-        // Beim Zielen mit Fernrohr/Waffe sofort ausschalten, damit sich die Zooms nicht ueberlagern.
+        // Switch off at once when aiming with a spyglass or gun, so the zooms don't stack.
         if (!held && fadeProgress > 0.0 && ScopeCompat.isUsingOtherScope()) {
             fadeProgress = 0.0;
         }
 
-        // Fade: linear in der Zeit, Kurve wird spaeter per Easing angewendet.
+        // Fade: linear in time, the easing curve is applied later.
         double fadeDuration = ZoomConfig.FADE_DURATION.get();
         if (fadeDuration <= 0.0) {
             fadeProgress = held ? 1.0 : 0.0;
@@ -101,13 +101,13 @@ public final class ZoomHandler {
             fadeProgress = held ? Math.min(1.0, fadeProgress + step) : Math.max(0.0, fadeProgress - step);
         }
 
-        // Mausrad-Zoom: exponentielles Nachziehen im log-Raum (weich und gleichmaessig bei jeder Stufe).
+        // Mouse wheel zoom: follows exponentially in log space (soft and even at every level).
         double targetLog = Math.log(targetZoom);
         double alpha = 1.0 - Math.exp(-ZoomConfig.SCROLL_SMOOTHNESS.get() * dt);
         smoothLogZoom += (targetLog - smoothLogZoom) * alpha;
         if (Math.abs(targetLog - smoothLogZoom) < 1.0e-5) smoothLogZoom = targetLog;
 
-        // Nach komplettem Ausblenden ggf. auf Standard-Zoom zuruecksetzen.
+        // Once fully faded out, go back to the default zoom if enabled.
         if (!held && fadeProgress <= 0.0 && ZoomConfig.RESET_ON_RELEASE.get()) {
             resetZoomLevel();
         }
@@ -128,31 +128,31 @@ public final class ZoomHandler {
         }
     }
 
-    /** Sanfte S-Kurve fuer den Fade-Effekt. */
+    /** Gentle S-curve for the fade effect. */
     private static double ease(double t) {
         return -(Math.cos(Math.PI * t) - 1.0) / 2.0;
     }
 
-    /** Aktueller effektiver Vergroesserungsfaktor (1 = kein Zoom). */
+    /** Current effective magnification factor (1 = no zoom). */
     public static double getCurrentZoomFactor() {
         if (fadeProgress <= 0.0 || Double.isNaN(smoothLogZoom)) return 1.0;
-        // Im log-Raum interpolieren, damit der Fade bei hohen Zoomstufen nicht "springt".
+        // Interpolate in log space, so the fade doesn't "jump" at high zoom levels.
         return Math.exp(smoothLogZoom * ease(fadeProgress));
     }
 
-    /** Faktor fuer die Mausbewegung (1 = unveraendert), folgt dem Zoom inklusive Fade und Mausrad-Glaettung. */
+    /** Factor for mouse movement (1 = unchanged); follows the zoom including fade and mouse wheel smoothing. */
     public static double getSensitivityMultiplier() {
         double factor = getCurrentZoomFactor();
         if (factor <= 1.0 || !ZoomConfig.REDUCE_SENSITIVITY.get()) return 1.0;
         return Math.pow(factor, -ZoomConfig.SENSITIVITY_STRENGTH.get());
     }
 
-    /** FOV (Grad), bei dem das Bild genau um {@code factor} vergroessert ist (Tangens statt Winkel teilen). */
+    /** FOV (degrees) that magnifies the image by exactly {@code factor} (divides the tangent, not the angle). */
     static double magnifyFov(double fov, double factor) {
         return Math.toDegrees(2.0 * Math.atan(Math.tan(Math.toRadians(fov) / 2.0) / factor));
     }
 
-    /** Faktor fuer Lauf-Wackeln und Schadens-Neigung der Welt, damit sie gezoomt nicht staerker wirken als ohne Zoom. */
+    /** Factor for the world's view bobbing and damage tilt, so they don't look stronger zoomed than unzoomed. */
     public static float getShakeMultiplier() {
         double factor = getCurrentZoomFactor();
         if (factor <= 1.0 || !ZoomConfig.STABILIZE_VIEW.get()) return 1.0f;
@@ -161,7 +161,7 @@ public final class ZoomHandler {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onComputeFov(ViewportEvent.ComputeFov event) {
-        // Nur das Welt-FOV veraendern, nicht das der Hand.
+        // Only change the world FOV, not the hand's.
         if (!event.usedConfiguredFov()) return;
         double factor = getCurrentZoomFactor();
         if (factor > 1.0) {
@@ -176,7 +176,7 @@ public final class ZoomHandler {
         double delta = event.getScrollDelta();
         if (delta == 0.0) return;
         targetZoom = clampZoom(targetZoom * Math.pow(ZoomConfig.SCROLL_STEP.get(), delta));
-        // Hotbar-Wechsel waehrend des Zooms verhindern.
+        // Keep the hotbar from switching while zoomed.
         event.setCanceled(true);
     }
 }

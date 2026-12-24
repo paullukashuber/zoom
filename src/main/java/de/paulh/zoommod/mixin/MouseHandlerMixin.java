@@ -13,7 +13,7 @@ public abstract class MouseHandlerMixin {
     @Shadow private double accumulatedDX;
     @Shadow private double accumulatedDY;
 
-    /** Mausbewegung dieses Frames passend zum aktuellen Zoom verkleinern, bevor die Kamera gedreht wird. */
+    /** Scales down this frame's mouse movement to match the current zoom, before the camera turns. */
     @Inject(method = "turnPlayer", at = @At("HEAD"))
     private void zoommod$scaleMouseDelta(CallbackInfo ci) {
         double scale = ZoomHandler.getSensitivityMultiplier();

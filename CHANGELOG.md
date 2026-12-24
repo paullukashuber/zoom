@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `defaultZoom` is no longer limited by `minZoom` and `maxZoom`, which only apply to the mouse wheel.
+- The log now says so if TaCZ aiming can't be detected.
+
 ## 1.1.0
 
 - Zoom levels now match true magnification: 4x magnifies exactly four times at any FOV.

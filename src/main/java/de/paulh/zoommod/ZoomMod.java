@@ -11,9 +11,9 @@ public class ZoomMod {
     public static final String MOD_ID = "zoommod";
 
     public ZoomMod() {
-        // Client-Config: config/zoommod-client.toml
+        // Client config: config/zoommod-client.toml
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ZoomConfig.SPEC);
-        // Eigene Klasse, damit ein Server nie Client-Klassen laedt.
+        // Kept in its own class, so a server never loads client classes.
         if (FMLEnvironment.dist == Dist.CLIENT) ZoomConfigScreen.register();
     }
 }

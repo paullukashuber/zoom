@@ -17,16 +17,16 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.DoubleFunction;
 
-/** Einstellungsmenue (Mods -> Smooth Zoom -> Config). Aenderungen werden erst beim Schliessen gespeichert. */
+/** Settings screen (Mods -> Smooth Zoom -> Config). Changes are only saved when it closes. */
 public final class ZoomConfigScreen extends Screen {
     private final Screen parent;
     private final List<Entry<?>> entries = new ArrayList<>();
     private OptionsList list;
 
-    /** Verbindet einen Config-Wert mit dem noch nicht gespeicherten Wert im Menue. */
+    /** Links a config value to its unsaved value on the screen. */
     private record Entry<T>(ForgeConfigSpec.ConfigValue<T> config, OptionInstance<T> option, T initial) {
         boolean save() {
-            // Unveraenderte Werte nicht anfassen, damit von Hand eingetragene Zwischenwerte erhalten bleiben.
+            // Leave unchanged values alone, so in-between values entered by hand are kept.
             if (option.get().equals(initial)) return false;
             config.set(option.get());
             return true;
@@ -80,7 +80,7 @@ public final class ZoomConfigScreen extends Screen {
                 OptionInstance.cachedConstantTooltip(Component.translatable(key + ".tooltip")), initial), initial));
     }
 
-    /** @param step Rundung der Werte; 0 = 0,1er-Schritte unter 10, darueber ganze Zahlen. */
+    /** @param step rounding of the values; 0 = steps of 0.1 below 10, whole numbers from there on. */
     private void slider(ForgeConfigSpec.DoubleValue config, boolean logarithmic, double step, DoubleFunction<Component> format) {
         ForgeConfigSpec.ValueSpec spec = ZoomConfig.SPEC.getSpec().get(config.getPath());
         ForgeConfigSpec.Range<Double> range = spec.getRange();
@@ -95,7 +95,7 @@ public final class ZoomConfigScreen extends Screen {
                         pos -> {
                             double raw = logarithmic ? min * Math.pow(max / min, pos) : min + (max - min) * pos;
                             double s = step > 0.0 ? step : raw < 10.0 ? 0.1 : 1.0;
-                            // Durch den Kehrwert teilen, damit in der Datei 0.3 statt 0.30000000000000004 steht.
+                            // Divide by the reciprocal, so the file contains 0.3 instead of 0.30000000000000004.
                             double perUnit = Math.rint(1.0 / s);
                             return Mth.clamp(Math.rint(raw * perUnit) / perUnit, min, max);
                         },

@@ -11,7 +11,7 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = ZoomMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ZoomKeys {
-    /** Standard: G (in TerraFirmaGreg frei). Aenderbar unter Optionen -> Steuerung -> Tastenbelegung -> "Smooth Zoom". */
+    /** Default: G (unused in TerraFirmaGreg). Can be changed in Options -> Controls -> Key Binds -> "Smooth Zoom". */
     public static final KeyMapping ZOOM = new KeyMapping(
             "key.zoommod.zoom",
             KeyConflictContext.IN_GAME,

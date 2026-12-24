@@ -1,17 +1,20 @@
 package de.paulh.zoommod;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraftforge.fml.ModList;
+import org.slf4j.Logger;
 
 import java.lang.reflect.Method;
 
 /**
- * Erkennt, ob der Spieler gerade durch ein anderes Zoom-Werkzeug schaut
- * (Vanilla-Fernrohr oder Zielen mit einer TaCZ-Waffe). TaCZ wird nur per Reflection
- * angesprochen, damit die Mod auch ohne TaCZ laeuft.
+ * Detects whether the player is currently looking through another zoom tool
+ * (the vanilla spyglass or aiming a TaCZ gun). TaCZ is only accessed through reflection,
+ * so the mod also runs without it.
  */
 public final class ScopeCompat {
+    private static final Logger LOGGER = LogUtils.getLogger();
     private static boolean taczChecked = false;
     private static Class<?> taczOperator;
     private static Method taczIsAim;
@@ -22,7 +25,7 @@ public final class ScopeCompat {
     public static boolean isUsingOtherScope() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return false;
-        if (player.isScoping()) return true; // Vanilla-Fernrohr
+        if (player.isScoping()) return true; // Vanilla spyglass
         return ZoomConfig.PAUSE_WHEN_AIMING.get() && isTaczAiming(player);
     }
 
@@ -35,6 +38,7 @@ public final class ScopeCompat {
                     taczIsAim = taczOperator.getMethod("isAim");
                     taczAimingProgress = taczOperator.getMethod("getClientAimingProgress", float.class);
                 } catch (ReflectiveOperationException | LinkageError e) {
+                    LOGGER.warn("TaCZ API not found, zoom will not pause while aiming", e);
                     taczOperator = null;
                 }
             }
@@ -42,10 +46,11 @@ public final class ScopeCompat {
         if (taczOperator == null || !taczOperator.isInstance(player)) return false;
         try {
             if ((Boolean) taczIsAim.invoke(player)) return true;
-            // Auch waehrend die Waffe noch in den Anschlag geht bzw. zurueckgenommen wird.
+            // Also while the gun is still being raised or lowered.
             return (Float) taczAimingProgress.invoke(player, 1.0f) > 0.01f;
         } catch (ReflectiveOperationException | RuntimeException e) {
-            taczOperator = null; // API hat sich geaendert: Kompatibilitaet abschalten statt abzustuerzen
+            LOGGER.warn("TaCZ API call failed, zoom will not pause while aiming", e);
+            taczOperator = null; // The API has changed: turn compatibility off instead of crashing
             return false;
         }
     }

@@ -1,4 +1,4 @@
-# Smooth Zoom
+# Zoomed
 
 A small client-side zoom mod for Minecraft 1.20.1 on Forge. Hold a key to zoom in, and scroll to zoom further.
 
@@ -33,11 +33,11 @@ Only the client needs the mod. You can use it on servers that don't have it.
 | Zoom | Hold `G` |
 | Change the zoom level | Mouse wheel while zoomed |
 
-Change the key under Options → Controls → Key Binds → Smooth Zoom.
+Change the key under Options → Controls → Key Binds → Zoomed.
 
 ## Settings
 
-Open Mods → Smooth Zoom → Config. Changes are saved when you close the screen.
+Open Mods → Zoomed → Config. Changes are saved when you close the screen.
 
 ![Settings screen](docs/settings.png)
 

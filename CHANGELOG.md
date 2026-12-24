@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a rangefinder that shows the name and distance of the block or mob you look at while zoomed. It is off by default; turn it on with `rangefinder`.
+
 ## 1.2.0
 
 - The zoom level now shows above the hotbar when you change it. Turn this off with `showZoomLevel`.

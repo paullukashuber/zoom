@@ -20,6 +20,7 @@ public final class ZoomConfig {
     public static final ForgeConfigSpec.BooleanValue SHOW_ZOOM_LEVEL;
     public static final ForgeConfigSpec.BooleanValue HIDE_HAND;
     public static final ForgeConfigSpec.BooleanValue SCROLL_ZOOM;
+    public static final ForgeConfigSpec.BooleanValue RANGEFINDER;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -56,6 +57,8 @@ public final class ZoomConfig {
                 .define("hideHand", true);
         SCROLL_ZOOM = b.comment("Change the zoom level with the mouse wheel. false = the wheel switches hotbar slots while zoomed.")
                 .define("scrollZoom", true);
+        RANGEFINDER = b.comment("Show the name and distance of the block or mob under the crosshair while zoomed. Some servers may not allow this.")
+                .define("rangefinder", false);
 
         b.pop();
         SPEC = b.build();

@@ -73,6 +73,8 @@ On Windows, run `gradlew.bat build`. The jar ends up in `build/libs`. To try the
 
 Open an issue with your Forge version, your mod list and `logs/latest.log`.
 
+Report security problems privately, as described in [SECURITY.md](SECURITY.md). To send a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)

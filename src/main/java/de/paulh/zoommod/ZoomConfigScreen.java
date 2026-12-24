@@ -57,6 +57,8 @@ public final class ZoomConfigScreen extends Screen {
         slider(ZoomConfig.SCROLL_SMOOTHNESS, true, 1.0, v -> Component.literal(number(v)));
         slider(ZoomConfig.SENSITIVITY_STRENGTH, false, 0.05, percent);
         toggle(ZoomConfig.STABILIZE_VIEW);
+        toggle(ZoomConfig.SHOW_ZOOM_LEVEL);
+        toggle(ZoomConfig.HIDE_HAND);
         toggle(ZoomConfig.CINEMATIC_CAMERA);
         toggle(ZoomConfig.TOGGLE_MODE);
         toggle(ZoomConfig.RESET_ON_RELEASE);

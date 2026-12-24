@@ -1,14 +1,18 @@
 package de.paulh.zoommod;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.Locale;
 
 @Mod.EventBusSubscriber(modid = ZoomMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ZoomHandler {
@@ -169,6 +173,12 @@ public final class ZoomHandler {
         }
     }
 
+    /** Runs first, so mods that draw their own held item in this event skip it too. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRenderHand(RenderHandEvent event) {
+        if (ZoomConfig.HIDE_HAND.get() && getCurrentZoomFactor() > 1.0) event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
         if (!isZoomActive()) return;
@@ -176,6 +186,11 @@ public final class ZoomHandler {
         double delta = event.getScrollDelta();
         if (delta == 0.0) return;
         targetZoom = clampZoom(targetZoom * Math.pow(ZoomConfig.SCROLL_STEP.get(), delta));
+        if (ZoomConfig.SHOW_ZOOM_LEVEL.get()) {
+            // shortcut: replaces a server's action bar text, draw an own overlay if that gets in the way.
+            Minecraft.getInstance().gui.setOverlayMessage(
+                    Component.literal(String.format(Locale.ROOT, "%.1fx", targetZoom)), false);
+        }
         // Keep the hotbar from switching while zoomed.
         event.setCanceled(true);
     }

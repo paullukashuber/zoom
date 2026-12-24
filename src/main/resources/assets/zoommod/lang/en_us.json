@@ -1,7 +1,7 @@
 {
-  "key.categories.zoommod": "Smooth Zoom",
+  "key.categories.zoommod": "Zoomed",
   "key.zoommod.zoom": "Zoom",
-  "zoommod.config.title": "Smooth Zoom Settings",
+  "zoommod.config.title": "Zoomed Settings",
   "zoommod.config.reset": "Reset to Defaults",
   "zoommod.config.seconds": "%s s",
   "zoommod.config.defaultZoom": "Default zoom",

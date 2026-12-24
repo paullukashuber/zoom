@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.DoubleFunction;
 
-/** Settings screen (Mods -> Smooth Zoom -> Config). Changes are only saved when it closes. */
+/** Settings screen (Mods -> Zoomed -> Config). Changes are only saved when it closes. */
 public final class ZoomConfigScreen extends Screen {
     private final Screen parent;
     private final List<Entry<?>> entries = new ArrayList<>();

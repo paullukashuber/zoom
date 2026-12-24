@@ -2,6 +2,7 @@
 
 ## 1.1.1
 
+- Renamed from Smooth Zoom to Zoomed. When updating, delete the old `zoommod` jar. Your settings and key binding are kept.
 - `defaultZoom` is no longer limited by `minZoom` and `maxZoom`, which only apply to the mouse wheel.
 - The log now says so if TaCZ aiming can't be detected.
 - Removed `reduceSensitivity`. If you had it off, set `sensitivityStrength` to `0` instead.

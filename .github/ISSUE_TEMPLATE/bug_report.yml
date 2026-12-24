@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Smooth Zoom is broken or behaves oddly
+description: Something in Zoomed is broken or behaves oddly
 labels: [bug]
 body:
   - type: textarea
@@ -12,7 +12,7 @@ body:
   - type: input
     id: mod-version
     attributes:
-      label: Smooth Zoom version
+      label: Zoomed version
       description: It is in the jar's file name.
       placeholder: 1.1.0
     validations:

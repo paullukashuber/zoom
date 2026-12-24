@@ -17,6 +17,8 @@ public final class ZoomConfig {
     public static final ForgeConfigSpec.BooleanValue PAUSE_WHEN_AIMING;
     public static final ForgeConfigSpec.DoubleValue SENSITIVITY_STRENGTH;
     public static final ForgeConfigSpec.BooleanValue STABILIZE_VIEW;
+    public static final ForgeConfigSpec.BooleanValue SHOW_ZOOM_LEVEL;
+    public static final ForgeConfigSpec.BooleanValue HIDE_HAND;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -47,6 +49,10 @@ public final class ZoomConfig {
                 .define("pauseWhenAiming", true);
         STABILIZE_VIEW = b.comment("Reduce view bobbing and damage tilt to match the zoom level.")
                 .define("stabilizeView", true);
+        SHOW_ZOOM_LEVEL = b.comment("Show the zoom level above the hotbar when it changes with the mouse wheel.")
+                .define("showZoomLevel", true);
+        HIDE_HAND = b.comment("Hide the hand and the held item while zoomed.")
+                .define("hideHand", true);
 
         b.pop();
         SPEC = b.build();

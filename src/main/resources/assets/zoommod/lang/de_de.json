@@ -26,6 +26,10 @@
   "zoommod.config.cinematicCamera.tooltip": "Kamerabewegung beim Zoomen glätten.",
   "zoommod.config.stabilizeView": "Ruhiges Bild",
   "zoommod.config.stabilizeView.tooltip": "Lauf-Wackeln und Schadens-Neigung beim Zoomen abschwächen.",
+  "zoommod.config.showZoomLevel": "Zoom-Stufe anzeigen",
+  "zoommod.config.showZoomLevel.tooltip": "Zoom-Stufe über der Schnellleiste anzeigen, wenn du sie mit dem Mausrad änderst.",
+  "zoommod.config.hideHand": "Hand ausblenden",
+  "zoommod.config.hideHand.tooltip": "Hand und gehaltenen Gegenstand beim Zoomen ausblenden.",
   "zoommod.config.pauseWhenAiming": "Pause beim Zielen",
   "zoommod.config.pauseWhenAiming.tooltip": "Zoom pausieren, solange du mit einer TaCZ-Waffe zielst."
 }

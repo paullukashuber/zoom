@@ -11,6 +11,7 @@ A small client-side zoom mod for Minecraft 1.20.1 on Forge. Hold a key to zoom i
 - **Smooth:** zooming fades in and out, and the mouse wheel zoom glides between levels.
 - **True magnification:** 4x makes things exactly four times as large, whatever your FOV.
 - **Steady aim:** mouse speed, view bobbing and damage tilt shrink to match the zoom.
+- **Clear view:** your hand is hidden while zoomed, and the zoom level shows briefly when you scroll.
 - **Hold or toggle:** hold the key, or press it once to switch zoom on and off.
 - **Works with other scopes:** zoom pauses while you use the spyglass or aim a [TaCZ](https://github.com/MCModderAnchor/TACZ) gun. TaCZ is optional.
 
@@ -57,6 +58,8 @@ The same settings are in `config/zoommod-client.toml`:
 | `toggleMode` | `false` | Press to switch zoom on and off |
 | `pauseWhenAiming` | `true` | Pause zoom while aiming a TaCZ gun |
 | `stabilizeView` | `true` | Reduce bobbing and damage tilt while zoomed |
+| `showZoomLevel` | `true` | Show the zoom level above the hotbar when you scroll |
+| `hideHand` | `true` | Hide your hand and the held item while zoomed |
 
 ## Build
 

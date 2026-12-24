@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The zoom level now shows above the hotbar when you change it with the mouse wheel. Turn this off with `showZoomLevel`.
+- Your hand and held item are now hidden while zoomed. Turn this off with `hideHand`.
+
 ## 1.1.1
 
 - Renamed from Smooth Zoom to Zoomed. When updating, delete the old `zoommod` jar. Your settings and key binding are kept.

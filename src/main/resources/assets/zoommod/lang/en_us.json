@@ -26,6 +26,10 @@
   "zoommod.config.cinematicCamera.tooltip": "Smooth camera movement while zoomed.",
   "zoommod.config.stabilizeView": "Steady view",
   "zoommod.config.stabilizeView.tooltip": "Reduce view bobbing and damage tilt while zoomed.",
+  "zoommod.config.showZoomLevel": "Show zoom level",
+  "zoommod.config.showZoomLevel.tooltip": "Show the zoom level above the hotbar when you change it with the mouse wheel.",
+  "zoommod.config.hideHand": "Hide hand",
+  "zoommod.config.hideHand.tooltip": "Hide your hand and the held item while zoomed.",
   "zoommod.config.pauseWhenAiming": "Pause when aiming",
   "zoommod.config.pauseWhenAiming.tooltip": "Pause the zoom while you aim a TaCZ gun."
 }

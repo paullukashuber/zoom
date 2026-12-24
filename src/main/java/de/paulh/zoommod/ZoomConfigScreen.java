@@ -55,7 +55,6 @@ public final class ZoomConfigScreen extends Screen {
         slider(ZoomConfig.FADE_DURATION, false, 0.05,
                 v -> Component.translatable("zoommod.config.seconds", String.format(Locale.ROOT, "%.2f", v)));
         slider(ZoomConfig.SCROLL_SMOOTHNESS, true, 1.0, v -> Component.literal(number(v)));
-        toggle(ZoomConfig.REDUCE_SENSITIVITY);
         slider(ZoomConfig.SENSITIVITY_STRENGTH, false, 0.05, percent);
         toggle(ZoomConfig.STABILIZE_VIEW);
         toggle(ZoomConfig.CINEMATIC_CAMERA);

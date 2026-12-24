@@ -4,6 +4,7 @@
 
 - `defaultZoom` is no longer limited by `minZoom` and `maxZoom`, which only apply to the mouse wheel.
 - The log now says so if TaCZ aiming can't be detected.
+- Removed `reduceSensitivity`. If you had it off, set `sensitivityStrength` to `0` instead.
 
 ## 1.1.0
 

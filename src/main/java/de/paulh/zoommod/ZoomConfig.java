@@ -13,7 +13,6 @@ public final class ZoomConfig {
     public static final ForgeConfigSpec.DoubleValue SCROLL_SMOOTHNESS;
     public static final ForgeConfigSpec.BooleanValue RESET_ON_RELEASE;
     public static final ForgeConfigSpec.BooleanValue CINEMATIC_CAMERA;
-    public static final ForgeConfigSpec.BooleanValue REDUCE_SENSITIVITY;
     public static final ForgeConfigSpec.BooleanValue TOGGLE_MODE;
     public static final ForgeConfigSpec.BooleanValue PAUSE_WHEN_AIMING;
     public static final ForgeConfigSpec.DoubleValue SENSITIVITY_STRENGTH;
@@ -39,9 +38,7 @@ public final class ZoomConfig {
                 .define("resetOnRelease", true);
         CINEMATIC_CAMERA = b.comment("Smooth the camera while zoomed (cinematic camera) for steadier aiming.")
                 .define("cinematicCamera", false);
-        REDUCE_SENSITIVITY = b.comment("Lower the mouse sensitivity to match the zoom level.")
-                .define("reduceSensitivity", true);
-        SENSITIVITY_STRENGTH = b.comment("Strength of the slowdown. 1.0 = proportional to the zoom (1/4 sensitivity at 4x), 0.5 = weaker, 0 = off.")
+        SENSITIVITY_STRENGTH = b.comment("How strongly the mouse slows down while zoomed. 1.0 = proportional to the zoom (1/4 sensitivity at 4x), 0.5 = weaker, 0 = off.")
                 .defineInRange("sensitivityStrength", 1.0, 0.0, 2.0);
 
         TOGGLE_MODE = b.comment("true = press the zoom key once to turn zoom on or off, false = hold the key.")

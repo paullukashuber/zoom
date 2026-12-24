@@ -12,6 +12,7 @@ A small client-side zoom mod for Minecraft 1.20.1 on Forge. Hold a key to zoom i
 - **True magnification:** 4x makes things exactly four times as large, whatever your FOV.
 - **Steady aim:** mouse speed, view bobbing and damage tilt shrink to match the zoom.
 - **Clear view:** your hand is hidden while zoomed, and the zoom level shows briefly when you change it.
+- **Rangefinder:** optionally shows what you're looking at and how far away it is, such as "Cow, 48 m". It is off by default, because some servers may not allow it.
 - **Hold or toggle:** hold the key, or press it once to switch zoom on and off.
 - **Works with other scopes:** zoom pauses while you use the spyglass or aim a [TaCZ](https://github.com/MCModderAnchor/TACZ) gun. TaCZ is optional.
 
@@ -62,6 +63,7 @@ The same settings are in `config/zoommod-client.toml`:
 | `showZoomLevel` | `true` | Show the zoom level above the hotbar when you change it |
 | `hideHand` | `true` | Hide your hand and the held item while zoomed |
 | `scrollZoom` | `true` | Change the zoom with the mouse wheel; `false` lets the wheel switch hotbar slots |
+| `rangefinder` | `false` | Show the name and distance of the block or mob you look at while zoomed |
 
 ## Build
 

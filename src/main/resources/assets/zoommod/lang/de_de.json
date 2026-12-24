@@ -35,5 +35,8 @@
   "zoommod.config.pauseWhenAiming": "Pause beim Zielen",
   "zoommod.config.pauseWhenAiming.tooltip": "Zoom pausieren, solange du mit einer TaCZ-Waffe zielst.",
   "zoommod.config.scrollZoom": "Mausrad-Zoom",
-  "zoommod.config.scrollZoom.tooltip": "Zoom-Stufe mit dem Mausrad ändern. Ausgeschaltet wechselt das Mausrad wie gewohnt den Schnellleisten-Platz."
+  "zoommod.config.scrollZoom.tooltip": "Zoom-Stufe mit dem Mausrad ändern. Ausgeschaltet wechselt das Mausrad wie gewohnt den Schnellleisten-Platz.",
+  "zoommod.config.rangefinder": "Entfernungsmesser",
+  "zoommod.config.rangefinder.tooltip": "Beim Zoomen Name und Entfernung des Blocks oder Mobs anzeigen, den du ansiehst. Manche Server erlauben das vielleicht nicht.",
+  "zoommod.rangefinder": "%s, %s m"
 }

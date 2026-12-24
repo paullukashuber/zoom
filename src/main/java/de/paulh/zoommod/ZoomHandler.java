@@ -34,7 +34,7 @@ public final class ZoomHandler {
     private static boolean toggledOn = false;
 
     /** Whether zoom should be active right now (key held or toggled on, no screen open, no other scope in use). */
-    private static boolean isZoomActive() {
+    static boolean isZoomActive() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return false;
         boolean wanted = ZoomConfig.TOGGLE_MODE.get() ? toggledOn : ZoomKeys.ZOOM.isDown();
@@ -45,6 +45,7 @@ public final class ZoomHandler {
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        Rangefinder.tick();
         // Holding a key repeats its clicks. Outside of zoom they are discarded.
         int steps = 0;
         while (ZoomKeys.ZOOM_IN.consumeClick()) steps++;

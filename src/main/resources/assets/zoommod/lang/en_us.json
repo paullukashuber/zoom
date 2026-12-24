@@ -35,5 +35,8 @@
   "zoommod.config.pauseWhenAiming": "Pause when aiming",
   "zoommod.config.pauseWhenAiming.tooltip": "Pause the zoom while you aim a TaCZ gun.",
   "zoommod.config.scrollZoom": "Mouse wheel zoom",
-  "zoommod.config.scrollZoom.tooltip": "Change the zoom level with the mouse wheel. When off, the wheel switches hotbar slots as usual."
+  "zoommod.config.scrollZoom.tooltip": "Change the zoom level with the mouse wheel. When off, the wheel switches hotbar slots as usual.",
+  "zoommod.config.rangefinder": "Rangefinder",
+  "zoommod.config.rangefinder.tooltip": "Show the name and distance of the block or mob you look at while zoomed. Some servers may not allow this.",
+  "zoommod.rangefinder": "%s, %s m"
 }

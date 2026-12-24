@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1
 
 - `defaultZoom` is no longer limited by `minZoom` and `maxZoom`, which only apply to the mouse wheel.
 - The log now says so if TaCZ aiming can't be detected.

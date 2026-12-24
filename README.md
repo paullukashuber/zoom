@@ -23,7 +23,7 @@ Only the client needs the mod. You can use it on servers that don't have it.
 
 ## Install
 
-1. Get the jar by [building it](#build).
+1. Download the jar from the [latest release](https://github.com/paullukashuber/zoom/releases/latest), or [build it yourself](#build).
 2. Put it in the `mods` folder of your Minecraft instance.
 
 ## Use
